@@ -3592,3 +3592,466 @@ main > .page-intro:only-child {
     font-size: 0.85rem;
   }
 }
+
+/* ============================================================
+   Site-wide professional polish
+   ============================================================ */
+:root {
+  --shell-w: 1180px;
+}
+
+body:has(main.home-main) { --page-w: 1120px; }
+
+header {
+  min-height: 5rem;
+  border-bottom-color: var(--line);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+}
+
+nav ul {
+  gap: 0.15rem;
+}
+
+nav a {
+  padding-block: 0.65rem;
+}
+
+nav a[aria-current="page"]::after,
+nav a.is-active::after {
+  left: var(--sp-3);
+  right: var(--sp-3);
+  bottom: 0.2rem;
+  height: 1px;
+}
+
+main {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.home-main #hero {
+  margin-top: 0.25rem;
+  margin-bottom: clamp(4.5rem, 8vw, 7rem);
+}
+
+.page-intro {
+  max-width: 900px;
+  margin: 0 0 clamp(3.5rem, 7vw, 6rem);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.page-intro h1 {
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.page-intro-text {
+  max-width: 720px;
+  color: var(--fg-muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.page-intro::before,
+.page-intro::after,
+.research-section::before,
+.research-section::after,
+.section-header h3::before,
+.section-header h2::before,
+.research-section-head h2::before {
+  display: none;
+}
+
+.section-header,
+.research-section-head {
+  margin-bottom: var(--sp-5);
+  padding-bottom: var(--sp-3);
+  border-bottom-color: var(--line-strong);
+}
+
+.section-header h3,
+.research-section-head h2,
+.affiliations-group-title {
+  color: var(--fg-strong);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.view-all-link {
+  font-size: 0.68rem;
+}
+
+#home-updates {
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: clamp(3rem, 6vw, 5.5rem);
+}
+
+#home-updates #latest-publications,
+#home-updates #home-talks {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+#latest-publications-dashboard .research-list {
+  padding: 0;
+  list-style: none;
+}
+
+#latest-publications-dashboard .research-list li {
+  padding: 0 0 var(--sp-4);
+  border-bottom: 1px solid var(--line);
+}
+
+#latest-publications-dashboard .research-list li + li {
+  padding-top: var(--sp-4);
+  margin: 0;
+}
+
+#latest-publications-dashboard .research-list li::marker {
+  content: "";
+}
+
+#latest-publications-dashboard .research-list li a {
+  color: var(--fg);
+  font-size: 0.85rem;
+  line-height: 1.65;
+  text-decoration: none;
+}
+
+#latest-publications-dashboard .research-list li a:hover {
+  color: var(--accent);
+}
+
+#latest-publications-dashboard .research-authors {
+  margin-top: 0.45rem;
+  font-size: 0.7rem;
+}
+
+#home-talks .home-talks-carousel {
+  min-height: 270px;
+}
+
+#home-talks .talk-plate-photo {
+  border-radius: 8px;
+}
+
+#home-talks .home-talks-arrow {
+  width: 2rem;
+  height: 2rem;
+  border-color: var(--line-strong);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+}
+
+.page-intro + .research-section {
+  margin-top: 0;
+}
+
+#journal-articles,
+#working-papers,
+#work-in-progress {
+  max-width: 900px;
+  margin-inline: 0;
+  margin-bottom: clamp(4rem, 7vw, 6rem);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.research-section-head {
+  align-items: flex-end;
+}
+
+.research-year {
+  margin-top: var(--sp-5);
+  color: var(--fg-subtle);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+}
+
+.research-year::after {
+  background: var(--line);
+}
+
+.research-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.research-list li {
+  position: relative;
+  padding: var(--sp-4) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+.research-list li:first-child {
+  padding-top: 0;
+}
+
+.research-list li + li {
+  margin-top: 0;
+}
+
+.research-list li::marker {
+  content: "";
+}
+
+.research-list a {
+  text-decoration-color: transparent;
+}
+
+.research-list a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.research-authors {
+  margin-top: 0.5rem;
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+
+.talks-main .page-intro,
+.affiliations-main .page-intro {
+  margin-bottom: clamp(3.5rem, 7vw, 5rem);
+}
+
+.talks-timeline-viewport {
+  background-position: 0 2.35rem;
+}
+
+#talks-ul {
+  gap: var(--sp-4);
+}
+
+#talks-ul li.talk-item {
+  flex-basis: calc((100% - 2 * var(--sp-4)) / 3);
+}
+
+.talk-timeline-card {
+  margin-top: 1.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.talk-timeline-date {
+  color: var(--fg-subtle);
+  font-size: 0.68rem;
+}
+
+#talks-ul li.talk-item::after {
+  border-width: 1px;
+  background: var(--bg);
+}
+
+.talk-plate-photo {
+  border-radius: 8px;
+}
+
+.talk-content .title,
+.home-talk-plate .talk-plate-title {
+  color: var(--fg-strong);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.talk-meta {
+  margin-top: 0.6rem;
+}
+
+.affiliations-main {
+  max-width: 980px;
+}
+
+.affiliations-main .affiliations-group + .affiliations-group {
+  margin-top: 4rem;
+}
+
+.affiliations-main .affiliations-group-title {
+  margin-bottom: var(--sp-3);
+  padding-bottom: var(--sp-3);
+}
+
+.affiliations-main .affiliation-mini {
+  grid-template-columns: 150px minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.affiliations-main .affiliation-mini:hover {
+  border-color: var(--line-strong);
+}
+
+.affiliations-main .affiliation-mini .mini-plate {
+  min-height: 118px;
+  border-right: 1px solid var(--line);
+  background: #e5e8ea;
+}
+
+.affiliations-main .affiliation-mini .mini-body {
+  padding: var(--sp-4);
+  background: color-mix(in srgb, var(--surface) 38%, transparent);
+}
+
+.affiliations-main .affiliation-mini .mini-body h3 {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.affiliations-main .affiliation-mini .mini-body .aff-role {
+  margin-bottom: 0.35rem;
+  font-size: 0.62rem;
+  color: var(--accent);
+}
+
+.affiliations-main .affiliations-group--current .affiliation-mini {
+  box-shadow: none;
+}
+
+.affiliations-group-title::before {
+  display: none;
+}
+
+footer {
+  margin-top: clamp(5rem, 10vw, 8rem);
+  padding-top: 3.5rem;
+  background: color-mix(in srgb, var(--surface) 42%, transparent);
+}
+
+.footer-contacts {
+  gap: var(--sp-5) var(--sp-7);
+}
+
+.footer-contact-item span,
+.footer-contact-item a {
+  font-size: 0.72rem;
+  line-height: 1.65;
+}
+
+.footer-copy {
+  font-size: 0.64rem;
+}
+
+@media (max-width: 1000px) {
+  #home-updates {
+    grid-template-columns: 1fr;
+  }
+
+  #talks-ul li.talk-item {
+    flex-basis: calc((100% - var(--sp-4)) / 2);
+  }
+}
+
+@media (max-width: 700px) {
+  .affiliations-main .affiliations-group--grid .affiliations-compact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    min-height: 0;
+  }
+
+  main,
+  .home-main {
+    margin-top: 3rem;
+  }
+
+  .page-intro {
+    margin-bottom: 3.25rem;
+  }
+
+  .page-intro h1 {
+    font-size: 2rem;
+  }
+
+  .page-intro-text {
+    font-size: 0.88rem;
+    line-height: 1.75;
+  }
+
+  #talks-ul li.talk-item {
+    flex-basis: 100%;
+  }
+
+  .affiliations-main .affiliation-mini,
+  .affiliations-main .affiliations-group--current .affiliation-mini {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+
+  .affiliations-main .affiliation-mini .mini-plate {
+    min-height: 116px;
+    padding: var(--sp-2);
+  }
+
+  .affiliations-main .affiliation-mini .mini-body,
+  .affiliations-main .affiliations-group--current .mini-body {
+    padding: var(--sp-3);
+  }
+
+  .affiliations-main .affiliation-mini .mini-body h3 {
+    font-size: 0.78rem;
+  }
+
+  .affiliations-main .affiliation-mini .mini-body .aff-role {
+    font-size: 0.55rem;
+    line-height: 1.45;
+  }
+
+  footer {
+    margin-top: 5rem;
+  }
+}
+
+/* Page names are already established in the navigation. */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.page-intro {
+  max-width: 760px;
+  margin-bottom: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.page-intro .page-intro-text {
+  margin: 0;
+  color: var(--fg);
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+  line-height: 1.75;
+}
+
+.page-intro + #journal-articles,
+.page-intro + #talks-list,
+.page-intro + .affiliations-group {
+  margin-top: 0;
+}
+
+@media (max-width: 600px) {
+  .page-intro {
+    margin-bottom: 2.75rem;
+  }
+}

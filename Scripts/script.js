@@ -155,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', queueScrollProgress, { passive: true });
   window.addEventListener('resize', queueScrollProgress);
 
-  // Animated background: softly undulating grid plus fading clusters of numbers.
+  // Subtle technical grid background without text or numeric readouts.
   const canvas = document.createElement('canvas');
   canvas.id = 'bg-grid';
   canvas.setAttribute('aria-hidden', 'true');
@@ -164,9 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const LINE_FADE = 0.5; // grid line opacity
-  const FADE = 0.9; // shared opacity for lines, numbers, and dots
-  let w = 0, h = 0, step = 26, minor = '', major = '', textInk = '', last = 0, lastColor = -1e9;
-  let clusters = [], nextSpawn = 0;
+  let w = 0, h = 0, step = 26, major = '', last = 0, lastColor = -1e9;
   let interval = 1000 / 30, cost = 0;
 
   function resize() {
@@ -185,9 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (t - lastColor < 400) return;
     lastColor = t;
     const cs = getComputedStyle(document.body);
-    minor = cs.getPropertyValue('--grid-ink').trim();
     major = cs.getPropertyValue('--grid-major').trim();
-    textInk = cs.getPropertyValue('--grid-text').trim() || major;
     step = parseFloat(cs.getPropertyValue('--grid-step')) || 26;
   }
 
@@ -223,42 +219,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function spawn(t) {
-    const rows = 2 + Math.floor(Math.random() * 4);
-    const cols = 2 + Math.floor(Math.random() * (w < 600 ? 2 : 4));
-    const hex = Math.random() < 0.4;
-    const lines = [];
-    for (let r = 0; r < rows; r++) {
-      const cells = [];
-      for (let c = 0; c < cols; c++) {
-        cells.push(hex
-          ? Math.floor(Math.random() * 65536).toString(16).padStart(4, '0')
-          : (Math.random() * 1000).toFixed(Math.random() < 0.5 ? 0 : 2));
-      }
-      lines.push(cells.join('  '));
-    }
-    const size = 10 + Math.random() * 2;
-    const textW = lines[0].length * size * 0.62;
-    clusters.push({
-      x: 8 + Math.random() * Math.max(1, w - textW - 16), y: 30 + Math.random() * Math.max(1, h - 80),
-      born: t, life: 3000 + Math.random() * 2500, lines, size,
-    });
-  }
-
-  function drawClusters(t) {
-    ctx.fillStyle = textInk;
-    ctx.textBaseline = 'top';
-    clusters = clusters.filter((c) => t - c.born < c.life);
-    for (const c of clusters) {
-      const p = (t - c.born) / c.life;
-      ctx.globalAlpha = FADE * Math.sin(Math.PI * p);
-      ctx.font = `${c.size}px ui-monospace, Menlo, Consolas, monospace`;
-      // Rows reveal progressively, like a readout filling in.
-      const shown = Math.max(1, Math.ceil(Math.min(1, p * 3) * c.lines.length));
-      for (let i = 0; i < shown; i++) ctx.fillText(c.lines[i], c.x, c.y + i * (c.size + 4));
-    }
-  }
-
   function frame(t) {
     requestAnimationFrame(frame);
     if (document.hidden) { last = t; return; }
@@ -270,11 +230,6 @@ document.addEventListener('DOMContentLoaded', () => {
     readColors(t);
     ctx.clearRect(0, 0, w, h);
     drawLines(t);
-    if (t > nextSpawn && clusters.length < (w < 600 ? 2 : 5)) {
-      spawn(t);
-      nextSpawn = t + 600 + Math.random() * 1800;
-    }
-    drawClusters(t);
     // Adaptive quality: if frames are costly (weak device), drop to a lower frame rate.
     cost = cost * 0.9 + (performance.now() - t0) * 0.1;
     if (cost > 12 && interval < 66) { interval = 66; cost = 0; }
