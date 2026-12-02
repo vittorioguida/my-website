@@ -26,12 +26,12 @@
   <link rel="stylesheet" href="Styles/style.css">
 </head>
 
-<body class="light-theme">
+<body>
 
 <header>
     <div id="site-name">
-        <a href="index.html">
-            <span class="logo-text"><span class="logo-first">VITTORIO</span> <span class="logo-last">GUIDA</span><span class="logo-comma">,</span> <span class="logo-degree">PH.D.</span></span>
+        <a href="index.html" aria-label="Vittorio Guida home">
+            <span class="logo-mark">~/vg</span>
         </a>
     </div>
     <div class="header-right">
@@ -49,37 +49,59 @@
 
 <main class="home-main">
     <section id="hero">
-        <div id="image-container">
-            <img src="images/Index/vittorio_guida.jpg" alt="Vittorio Guida Profile Picture">
-            <a class="cv-download-btn" href="files/CV/CV_Guida.pdf" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-file-pdf" aria-hidden="true"></i>
-                Download CV
-            </a>
-        </div>
+        <svg class="hero-network" viewBox="0 0 520 420" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1">
+                <path d="M34 312 112 248 178 284 250 186 324 222 402 124 488 166"/>
+                <path d="m112 248 66-98 72 36 74-102 78 40"/>
+                <path d="m178 284 92 54 54-116 78-98"/>
+                <path d="m34 312 98 48 138-22 132 42 86-214"/>
+            </g>
+            <g fill="currentColor">
+                <circle cx="34" cy="312" r="4"/><circle cx="112" cy="248" r="5"/>
+                <circle cx="178" cy="150" r="4"/><circle cx="178" cy="284" r="4"/>
+                <circle cx="250" cy="186" r="6"/><circle cx="270" cy="338" r="3"/>
+                <circle cx="324" cy="84" r="4"/><circle cx="324" cy="222" r="5"/>
+                <circle cx="402" cy="124" r="6"/><circle cx="402" cy="380" r="4"/>
+                <circle cx="488" cy="166" r="5"/>
+            </g>
+        </svg>
 
-        <div id="bio-text-container">
-            <h1>VITTORIO GUIDA, PH.D.</h1>
-            <p class="hero-role">Postdoctoral Research Fellow · Vilnius University</p>
-            <p class="hero-email">vittorio.guida[at]evaf.vu.lt</p>
-            <div id="social-links" aria-label="Research and social profiles">
-                <div class="hero-contact-line">
-                    <a href="https://scholar.google.com/citations?user=uFBIGFYAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i></a>
-                    <a href="https://orcid.org/0000-0002-9717-1441" target="_blank" rel="noopener noreferrer" aria-label="ORCID" title="ORCID"><i class="fa-brands fa-orcid" aria-hidden="true"></i></a>
-                    <a href="https://www.scopus.com/authid/detail.uri?authorId=57211408210" target="_blank" rel="noopener noreferrer" aria-label="Scopus" title="Scopus"><i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
-                    <a href="https://www.linkedin.com/in/vittorio-guida-058437128/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
-                    <a href="https://github.com/vittorioguida" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+        <div class="hero-content">
+            <div id="bio-text-container">
+                <p class="hero-role">POSTDOCTORAL RESEARCH FELLOW · VILNIUS UNIVERSITY</p>
+                <h1>Vittorio Guida, Ph.D.</h1>
+                <p class="hero-bio">I study how people learn, decide, and coordinate in complex environments. My work connects <span>AI-human interaction</span> with <span>behavioral economics</span>, using experiments and computational models to understand choices at the intersection of intelligence, institutions, and society.</p>
+                <div class="hero-actions">
+                    <a class="cv-download-btn" href="files/CV/CV_Guida.pdf" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                        Download CV
+                    </a>
+                    <span class="hero-action-divider" aria-hidden="true"></span>
+                    <div id="social-links" aria-label="Research and social profiles">
+                        <div class="hero-contact-line">
+                            <a href="https://scholar.google.com/citations?user=uFBIGFYAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i></a>
+                            <a href="https://orcid.org/0000-0002-9717-1441" target="_blank" rel="noopener noreferrer" aria-label="ORCID" title="ORCID"><i class="fa-brands fa-orcid" aria-hidden="true"></i></a>
+                            <a href="https://www.scopus.com/authid/detail.uri?authorId=57211408210" target="_blank" rel="noopener noreferrer" aria-label="Publications" title="Publications"><i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
+                            <a href="https://www.linkedin.com/in/vittorio-guida-058437128/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+                            <a href="https://github.com/vittorioguida" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <p class="hero-bio">I am a researcher at Vilnius University studying AI-human interaction through the lens of behavioral economics.</p>
-            <div class="hero-interest-tags" aria-label="Research interests">
-                <span class="hero-interest-tag">Behavioral Economics</span>
-                <span class="hero-interest-tag">Human-AI Interaction</span>
-                <span class="hero-interest-tag">Behavioral Strategy</span>
-                <span class="hero-interest-tag">Learning</span>
-                <span class="hero-interest-tag">Social Norms</span>
-                <span class="hero-interest-tag">Modeling and Simulations</span>
-                <span class="hero-interest-tag">Laboratory and Online Experiments</span>
-            </div>
+
+            <figure id="image-container" class="hero-portrait">
+                <img src="images/Index/vittorio_guida.jpg" alt="Portrait of Vittorio Guida">
+            </figure>
+        </div>
+
+        <div class="hero-interest-tags" aria-label="Research interests">
+            <span class="hero-interest-tag"><sup>[01]</sup> Behavioral Economics</span>
+            <span class="hero-interest-tag"><sup>[02]</sup> Human-AI Interaction</span>
+            <span class="hero-interest-tag"><sup>[03]</sup> Behavioral Strategy</span>
+            <span class="hero-interest-tag"><sup>[04]</sup> Learning</span>
+            <span class="hero-interest-tag"><sup>[05]</sup> Social Norms</span>
+            <span class="hero-interest-tag"><sup>[06]</sup> Modeling and Simulations</span>
+            <span class="hero-interest-tag"><sup>[07]</sup> Laboratory and Online Experiments</span>
         </div>
     </section>
 
