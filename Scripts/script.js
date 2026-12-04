@@ -57,4 +57,20 @@ document.addEventListener('DOMContentLoaded', () => {
   writeScrollProgress();
   window.addEventListener('scroll', queueScrollProgress, { passive: true });
   window.addEventListener('resize', queueScrollProgress);
+
+  // Fade sections in as they enter the viewport.
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.05 });
+
+    document.querySelectorAll('.research-section, .affiliations-group, .now-block').forEach((node) => {
+      node.classList.add('reveal');
+      observer.observe(node);
+    });
+  }
 });

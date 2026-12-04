@@ -190,4 +190,37 @@ document.addEventListener('DOMContentLoaded', () => {
     const target = document.getElementById(window.location.hash.slice(1));
     if (target) target.scrollIntoView();
   }
+
+  // ── Side navigation active state ───────────────────────────
+
+  const sideNavLinks = document.querySelectorAll('.side-nav-link');
+  const sections = [
+    { id: 'journal-articles', name: 'Published' },
+    { id: 'working-papers', name: 'Working papers' },
+    { id: 'work-in-progress', name: 'In progress' },
+    { id: 'talks', name: 'Talks' }
+  ];
+
+  function updateActiveSideNav() {
+    let activeSection = null;
+    for (const section of sections) {
+      const el = document.getElementById(section.id);
+      if (el) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight / 2) {
+          activeSection = section.id;
+        }
+      }
+    }
+
+    sideNavLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${activeSection}`) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', updateActiveSideNav);
+  updateActiveSideNav();
 });
