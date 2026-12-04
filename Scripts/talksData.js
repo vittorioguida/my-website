@@ -31,7 +31,7 @@ window.TALKS = [
     {
         title: "Metodi Sperimentali",
         event: "PhD Workshop: 'Analisi economica del diritto: concetti, teorie e metodi'",
-        venue: "Palazzo di Giurisprudenza, University of Trento, Trento, Italy",
+        venue: "Palazzo di Giurisprudenza, University of Trento",
         date: "2025-11-07",
         location: "Trento, Italy",
         desc: "I gave a presentation on experimental methods in Economics research within a broad two-days event on economic analysis of law.",

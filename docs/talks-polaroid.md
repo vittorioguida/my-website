@@ -1,15 +1,15 @@
-# Talks Timeline Layout
+# Talks on the Research page
 
-The talks page is rendered from `Scripts/talksData.js` by `Scripts/talks.js`.
+Talks are part of `research.html` (section `#talks`). The old `talks.html` is a
+small redirect to `research.html#talks` so existing links keep working.
 
-The talks-list card contract is:
-
-- `talks.html` uses `<main class="talks-main">` so this page can be wider than the default editorial content width.
-- Talks are sorted newest first and rendered as an ordered list on a horizontal timeline, with a marker and date above each card.
-- The timeline scrolls horizontally using buttons, keyboard arrows, touch, or its scrollbar. It shows three cards on wide screens, two on medium screens, and one on narrow screens.
-- Each card shows the date, photo, title, venue, and location. Its title overlays the bottom of the photo with a blurred backdrop, matching the separate homepage carousel preview; the homepage navigation arrows also overlay the image.
-- Venue and location text beneath each photo uses the smaller monospace text size.
-- The homepage updates grid uses equal-height rows so the publications and talks panels stay the same height as their content changes, including in the stacked mobile layout.
-- Descriptions from `desc` and `long_desc` are intentionally not rendered on the talks page or homepage talks preview.
-
-Review these notes after changing `index.html`, `Scripts/talks.js`, or the talks/home updates blocks in `Styles/style.css`.
+- Data: `Scripts/talksData.js` (`window.TALKS`). Each talk has `title`, `event`,
+  `venue`, `date` (`"2025-11-07"` or `"February 2026"`), `location`, `img`
+  and optionally `imgPos` (CSS `object-position`).
+- Rendering: `Scripts/research.js` sorts talks newest first, groups them by
+  year and builds a photo card for each. The `desc`, `long_desc` and
+  `featured` fields are not displayed.
+- Styling: the `.talk-*` rules in `Styles/style.css`, section 6.
+- Without JavaScript the page shows a static copy inside `<noscript>`. That
+  copy is generated from the data files, so regenerate it after adding a talk
+  (or ask Claude to).
