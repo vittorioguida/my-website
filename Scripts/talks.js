@@ -125,7 +125,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     list.innerHTML = '';
 
-    TALKS_DATA.forEach((talk) => {
+    const chronologicalTalks = [...TALKS_DATA].sort(
+      (a, b) => parseTalkDate(a.date) - parseTalkDate(b.date)
+    );
+
+    chronologicalTalks.forEach((talk) => {
       const li = document.createElement('li');
       li.className = 'talk-item';
       li.innerHTML = `
@@ -172,7 +176,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
     window.addEventListener('resize', updateControls);
-    updateControls();
+
+    requestAnimationFrame(() => {
+      viewport.scrollLeft = viewport.scrollWidth - viewport.clientWidth;
+      updateControls();
+    });
   }
 
   initHomeTalksPreview();
