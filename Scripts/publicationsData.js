@@ -2,9 +2,12 @@ const publications = [
     // Journal Articles
     {
         id: 'pub1',
+        topics: ['organizations'],
+        fullAuthors: ['Troisi, Roberta', 'Guida, Vittorio'],
+        doi: '10.5947/jeod.2018.008', volume: '7', number: '2', pages: '19-38',
         type: 'Journal Article',
         category: 'Journal Article',
-        title: 'Is the appointee procedure a real selection or a mere political exchange? The case of the italian health-care chief executive officers',
+        title: 'Is the appointee procedure a real selection or a mere political exchange? The case of the Italian health-care chief executive officers',
         authors: 'R. Troisi, V. Guida',
         journal: 'Journal of Entrepreneurial and Organizational Diversity',
         year: 2018,
@@ -15,6 +18,9 @@ const publications = [
 
     {
         id: 'pub2',
+        topics: ['organizations'],
+        fullAuthors: ['Guida, Vittorio', 'Mittone, Luigi', 'Morreale, Azzurra'],
+        doi: '10.1007/s11403-024-00406-2', volume: '19', number: '2', pages: '231-282',
         type: 'Journal Article',
         category: 'Journal Article',
         title: 'Innovative search and imitation heuristics: an agent-based simulation study',
@@ -28,6 +34,9 @@ const publications = [
 
     {
         id: 'pub3',
+        topics: ['sustainability'],
+        fullAuthors: ['Guida, Vittorio', 'Klaser, Klaudijo', 'Mittone, Luigi'],
+        doi: '10.1016/j.futures.2024.103531', volume: '166', pages: '103531',
         type: 'Journal Article',
         category: 'Journal Article',
         title: 'Building sustainable futures through soft institutional interventions in the climate change context: An intergenerational experiment',
@@ -41,13 +50,15 @@ const publications = [
 
       {
         id: 'pub4',
+        topics: ['sustainability'],
+        fullAuthors: ['Klaser, Klaudijo', 'Guida, Vittorio', 'Mittone, Luigi'],
         type: 'Journal Article',
         category: 'Journal Article',
         title: 'Governance e Sostenibilità Ambientale',
         authors: 'K. Klaser, V. Guida, L. Mittone',
         journal: 'Economia Trentina',
         year: 2025,
-        abstract: "Disclaimer: This is a summary of a outreach-oriented article written in Italian.<br> Abstract (IT): L’articolo descrive un esperimento in Trentino che mostra come semplici raccomandazioni istituzionali possano incentivare scelte sostenibili. Senza obblighi normativi, le istituzioni possono influenzare positivamente imprese e cittadini, favorendo la sostenibilità intergenerazionale.<br> Abstract (EN): The article presents an experiment in Trentino showing how soft institutional recommendations can promote sustainable choices. Without regulations, institutions can positively influence businesses and citizens, supporting intergenerational sustainability.",
+        abstract: "Disclaimer: This is a summary of an outreach-oriented article written in Italian.\n\nAbstract (IT): L’articolo descrive un esperimento in Trentino che mostra come semplici raccomandazioni istituzionali possano incentivare scelte sostenibili. Senza obblighi normativi, le istituzioni possono influenzare positivamente imprese e cittadini, favorendo la sostenibilità intergenerazionale.\n\nAbstract (EN): The article presents an experiment in Trentino showing how soft institutional recommendations can promote sustainable choices. Without regulations, institutions can positively influence businesses and citizens, supporting intergenerational sustainability.",
         link: 'https://www.tn.camcom.it/sites/default/files/uploads/documents/ComunicatiStampa/Anno_2025/Economia%20Trentina%20Web.pdf',
         image: 'images/Research/economia_trentina_1_2025.jpg'
     },
@@ -58,22 +69,24 @@ const publications = [
     // Working Papers
     {
         id: 'wp1',
+        topics: ['sustainability'],
         type: 'Working Paper',
         category: 'Working Paper',
         title: 'Intertemporal Exploitation of Natural Resources: An Experimental Approach',
-        authors: 'Guida, V., Casal, S., Mittone, L., Morreale, A.',
+        authors: 'V. Guida, S. Casal, L. Mittone, A. Morreale',
         journal: 'TBD',
         year: 2025,
-        abstract: 'This research investigates the intertemporal exploitation of natural resources through an experimental approach. The study employs a dynamic game framework - baased on the IGG framework by Huaser et al. (2014) - to analyze how individuals make decisions regarding resource extraction over time. Different generations of players overlap in this version of the game, allowing for the exploration of intergenerational dynamics in resource management in a controlled environment that simulates societies with different stratifcations in terms of age and experience of citizens.',
+        abstract: 'This research investigates the intertemporal exploitation of natural resources through an experimental approach. The study employs a dynamic game framework - based on the IGG framework by Hauser et al. (2014) - to analyze how individuals make decisions regarding resource extraction over time. Different generations of players overlap in this version of the game, allowing for the exploration of intergenerational dynamics in resource management in a controlled environment that simulates societies with different stratifications in terms of age and experience of citizens.',
         image: 'images/Research/Mittone_PRIN_overlap.png'
     },
 
     {
         id: 'wp2',
+        topics: ['sustainability', 'organizations'],
         type: 'Working Paper',
         category: 'Working Paper',
         title: 'Adaptation to climate change ',
-        authors: 'Guida, V., Fulci, A., Danese, G.',
+        authors: 'V. Guida, A. Fulci, G. Danese',
         journal: 'TBD',
         year: 2025,
         abstract: 'This paper investigates how firms across multiple sectors adapt to climate change within a simulation-based framework. Drawing on theories of organizational vulnerability, absorptive capacity, and sensemaking, we model a K-sector economy composed of heterogeneous firms exposed to climate-induced shocks. The simulation incorporates two competing hypotheses—the Inverse U-Shaped Hypothesis and the Ontological Shock Hypothesis—to explore under what conditions businesses engage in adaptive behavior. By varying sectoral absorptive capacities and introducing stochastic environmental disruptions, we examine how firms process information, update beliefs, and implement resilience strategies. Our findings suggest that moderate vulnerability and sector-specific cognitive responsiveness are critical for fostering adaptation. The study provides new insights into the dynamic interplay between environmental change and organizational decision-making, offering implications for policymakers and corporate strategists seeking to promote climate resilience in complex economic systems.',
@@ -83,10 +96,11 @@ const publications = [
 
     {
         id: 'wp3',
+        topics: ['ai'],
         type: 'Working Paper',
         category: 'Working Paper',
         title: 'Can AI Curb the Disposition Effect? An Experimental Study with ChatGPT',
-        authors: 'Benuzzi, M., Morreale, A., Guida, V., Mittone, L.',
+        authors: 'M. Benuzzi, A. Morreale, V. Guida, L. Mittone',
         journal: 'TBD',
         year: 2025,
         abstract: "Artificial intelligence is increasingly recognized for its ability to enhance task performance across a wide range of fields, including financial decision-making. In this study, we examine whether Large Language Models (LLMs) can help investors mitigate the disposition effect— the tendency to sell winners too early and hold losers too long. Through simulations with artificial agents programmed to follow preset strategies, we find that ChatGPT’s recommendations often promote an anti-disposition effect, advising the sale of losing positions rather than winning ones. Further, we then conduct an experiment involving human participants to assess how ChatGPT’s advice affects trading decisions. Participants are randomly assigned to interact with ChatGPT either through standardized prompts or by creating their own prompts. In both experimental conditions, individuals who received ChatGPT’s guidance exhibited the anti-disposition effect compared to a baseline control group who did not interact with ChatGPT. Our findings suggest that LLMs can enhance financial decisions for most users. However, two limitations emerge. First, highly skilled decision-makers are less likely to benefit from LLM-generated advice and may even experience decreased performance. Second, while LLM-generated strategies avoid the disposition effect, they can sometimes be erratic and overly responsive to short-term market fluctuations.",
@@ -95,10 +109,11 @@ const publications = [
 
     {
         id: 'wp4',
+        topics: ['organizations'],
         type: 'Working Paper',
         category: 'Working Paper',
         title: 'Organizational decisions and financial returns: Real Earnings Management in an NK framework',
-        authors: 'Benuzzi, M., Guida, V.',
+        authors: 'M. Benuzzi, V. Guida',
         journal: 'TBD',
         year: 2025,
         abstract: 'Real earnings management is a practice that managers use to improve current earnings to meet short-term objectives and drive stock prices up. However, this may be detrimental to value creation in the long run.  We study real earnings management in the NK framework, where agents voluntarily make decisions that deviate from the optimal path to achieve a temporary improvement in performance. We study this phenomenon in environments of varying complexity and find that, while all forms of earnings management lead, on average, to a reduction in long-term performance, they are not all equally harmful. In particular, rejecting a performance-enhancing opportunity and maintaining the status quo is much less harmful than accepting a performance-decreasing opportunity when inaction is the best alternative. Finally, we link the managerial results of the NK model to the returns realized by the investor using a DCF model. This analysis confirms the results and shows that  myopia of investors is detrimental not only to long-term earnings of firms, but also to the financial returns obtained by the investors.',
@@ -107,24 +122,27 @@ const publications = [
 
     {
         id: 'wp5',
+        topics: ['sustainability'],
         type: 'Working Paper',
         category: 'Working Paper',
         title: 'The intergenerational burden game',
-        authors: 'Guida, V., Klaser, K., Ballicu, G.',
+        authors: 'V. Guida, K. Klaser, G. Ballicu',
         abstract: ''
     },
 
     {
         id: 'wp6',
+        topics: ['sustainability'],
         type: 'Working Paper',
         category: 'Working Paper',
         title: 'A DCE on perceived residual value of mobile phones',
-        authors: 'Guida, V., Compagnoni, M., Kazemekaityte, A., Klaser, K., Santini, E.',
+        authors: 'V. Guida, M. Compagnoni, A. Kazemekaityte, K. Klaser, E. Santini',
         abstract: ''
     },
 
     {
         id: 'wip1',
+        topics: ['organizations'],
         type: 'Work in Progress',
         category: 'Work in Progress',
         title: 'A study on optimal search policies and incentives',
@@ -133,6 +151,7 @@ const publications = [
 
     {
         id: 'wip3',
+        topics: ['sustainability'],
         type: 'Work in Progress',
         category: 'Work in Progress',
         title: 'A study on collective risk dilemmas',
@@ -141,7 +160,5 @@ const publications = [
 
 ];
 
-
-
-
-
+// Lets tools/build.js read the same data.
+if (typeof module !== 'undefined') module.exports = publications;

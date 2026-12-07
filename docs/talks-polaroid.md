@@ -1,15 +1,20 @@
-# Talks on the Research page
+# Papers and talks on the Research page
 
-Talks are part of `research.html` (section `#talks`). The old `talks.html` is a
-small redirect to `research.html#talks` so existing links keep working.
+`talks.html` is a small redirect to `research.html#talks`, so old links keep working.
 
-- Data: `Scripts/talksData.js` (`window.TALKS`). Each talk has `title`, `event`,
-  `venue`, `date` (`"2025-11-07"` or `"February 2026"`), `location`, `img`
-  and optionally `imgPos` (CSS `object-position`).
-- Rendering: `Scripts/research.js` sorts talks newest first, groups them by
-  year and builds a photo card for each. The `desc`, `long_desc` and
-  `featured` fields are not displayed.
-- Styling: the `.talk-*` rules in `Styles/style.css`, section 6.
-- Without JavaScript the page shows a static copy inside `<noscript>`. That
-  copy is generated from the data files, so regenerate it after adding a talk
-  (or ask Claude to).
+- Papers: `Scripts/publicationsData.js`. Write authors as `V. Guida` (your name
+  is put in bold). `topics` drives the filter: `ai`, `sustainability`,
+  `organizations`. Published papers need `fullAuthors`, plus `doi`, `volume`,
+  `number` and `pages` when they exist; "Copy BibTeX" is built from these.
+- Talks: `Scripts/talksData.js` (`window.TALKS`). `date` is `"2025-11-07"` or
+  `"February 2026"`. The three most recent talks with `featured: true` get a
+  photo; `imgPos` sets its CSS `object-position`. `desc` and `long_desc` are
+  not displayed.
+- Rendering: `Scripts/research.js`.
+- After editing the data, run `node tools/build.js`. It refreshes the static
+  copy and the search-engine data inside `research.html`. Visitors with
+  JavaScript see the new data even if you forget.
+- "Selected papers" and "Latest talk" on the home page are plain HTML in
+  `index.html`.
+- When you change a CSS or JS file, raise the `?v=` number in the HTML pages so
+  browsers do not mix old and new files.

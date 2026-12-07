@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vittorio Guida · Ph.D.</title>
-
+  <title>Vittorio Guida · Ph.D.</title>
   <meta name="description" content="Vittorio Guida is a postdoctoral research fellow at Vilnius University working on decision-making, formal and computational modelling, human-AI interaction, and sustainability.">
   <link rel="canonical" href="https://www.vittorioguida.it/index.html">
   <meta property="og:type" content="profile">
@@ -14,133 +13,155 @@
   <meta property="og:url" content="https://www.vittorioguida.it/index.html">
   <meta property="og:image" content="https://www.vittorioguida.it/images/Index/vittorio_guida.jpg">
   <meta name="twitter:card" content="summary_large_image">
-
-  
+  <meta name="theme-color" content="#fbfcfd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13161b" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/roboto-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light-theme')}catch(e){}</script>
-  <link rel="stylesheet" href="Styles/style.css">
+  <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme-choice');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="Styles/style.css?v=2">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Vittorio Guida",
+  "honorificSuffix": "Ph.D.",
+  "jobTitle": "Postdoctoral Research Fellow",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Vilnius University",
+    "url": "https://www.vu.lt/en/"
+  },
+  "url": "https://www.vittorioguida.it/",
+  "image": "https://www.vittorioguida.it/images/Index/vittorio_guida.jpg",
+  "knowsAbout": [
+    "Behavioral economics",
+    "Human-AI interaction",
+    "Behavioral strategy",
+    "Experimental economics",
+    "Agent-based modeling"
+  ],
+  "sameAs": [
+    "https://scholar.google.com/citations?user=uFBIGFYAAAAJ&hl=en&oi=ao",
+    "https://www.scopus.com/authid/detail.uri?authorId=57211408210",
+    "https://orcid.org/0000-0002-9717-1441",
+    "https://www.linkedin.com/in/vittorio-guida-058437128/",
+    "https://github.com/vittorioguida"
+  ]
+}
+  </script>
 </head>
 
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<header>
-    <div id="site-name">
-        <a href="index.html" aria-label="Vittorio Guida home">
-            <span class="logo-mark">~/vg</span>
-        </a>
-    </div>
-    <div class="header-right">
-    <nav>
-      <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="research.html">Research</a></li>
-        <li><a href="affiliations.html">Affiliations</a></li>
-      </ul>
-    </nav>
-    <button id="theme-toggle" aria-label="Toggle dark and light theme"><span class="theme-dot theme-dot--dark"></span>Dark</button>
-  </div>
+<header class="site-header">
+  <a class="logo-mark" href="index.html" aria-label="Vittorio Guida, home">~/vg</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="affiliations.html">Affiliations</a></li>
+    </ul>
+  </nav>
+  <button id="theme-toggle" class="js-only" type="button" aria-label="Switch theme">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+  </button>
 </header>
 
-<main class="home-main">
-    <section id="hero">
-        <svg class="hero-network" viewBox="0 0 520 420" aria-hidden="true">
-            <g fill="none" stroke="currentColor" stroke-width="1">
-                <path d="M34 312 112 248 178 284 250 186 324 222 402 124 488 166"/>
-                <path d="m112 248 66-98 72 36 74-102 78 40"/>
-                <path d="m178 284 92 54 54-116 78-98"/>
-                <path d="m34 312 98 48 138-22 132 42 86-214"/>
-            </g>
-            <g fill="currentColor">
-                <circle cx="34" cy="312" r="4"/><circle cx="112" cy="248" r="5"/>
-                <circle cx="178" cy="150" r="4"/><circle cx="178" cy="284" r="4"/>
-                <circle cx="250" cy="186" r="6"/><circle cx="270" cy="338" r="3"/>
-                <circle cx="324" cy="84" r="4"/><circle cx="324" cy="222" r="5"/>
-                <circle cx="402" cy="124" r="6"/><circle cx="402" cy="380" r="4"/>
-                <circle cx="488" cy="166" r="5"/>
-            </g>
-        </svg>
+<main id="main">
+  <section class="hero">
+    <img class="hero-portrait" src="images/Index/vittorio_guida.jpg" alt="Portrait of Vittorio Guida" width="900" height="751" fetchpriority="high">
+    <div class="hero-text">
+      <h1>Vittorio Guida <span class="degree">Ph.D.</span></h1>
+      <p class="hero-role">Postdoctoral Research Fellow, Vilnius University</p>
+      <p class="hero-bio">I study how people learn, decide, and coordinate in complex environments. My work connects human-AI interaction with behavioral economics, using experiments and computational models to understand choices at the intersection of intelligence, institutions, and society.</p>
+      <div class="hero-actions">
+        <a class="button button--primary" href="files/CV/CV_Guida.pdf" target="_blank" rel="noopener noreferrer">View CV</a>
+        <a class="button js-email js-only" data-email-user="vittorio.guida" data-email-domain="evaf.vu.lt">Email me</a>
+      </div>
+      <ul class="link-list" aria-label="Research and social profiles">
+        <li><a href="https://scholar.google.com/citations?user=uFBIGFYAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+        <li><a href="https://www.scopus.com/authid/detail.uri?authorId=57211408210" target="_blank" rel="noopener noreferrer">Scopus</a></li>
+        <li><a href="https://orcid.org/0000-0002-9717-1441" target="_blank" rel="noopener noreferrer">ORCID</a></li>
+        <li><a href="https://www.linkedin.com/in/vittorio-guida-058437128/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/vittorioguida" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </div>
+  </section>
 
-        <div class="hero-content">
-            <div id="bio-text-container">
-                <p class="hero-role">POSTDOCTORAL RESEARCH FELLOW · VILNIUS UNIVERSITY</p>
-                <h1>Vittorio Guida, Ph.D.</h1>
-                <p class="hero-bio">I study how people learn, decide, and coordinate in complex environments. My work connects <span>human-AI interaction</span> with <span>behavioral economics</span>, using experiments and computational models to understand choices at the intersection of intelligence, institutions, and society.</p>
-                <div class="hero-actions">
-                    <a class="cv-download-btn" href="files/CV/CV_Guida.pdf" target="_blank" rel="noopener noreferrer">
-                        <svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M0 64C0 28.7 28.7 0 64 0L224 0l0 128c0 17.7 14.3 32 32 32l128 0 0 144-208 0c-35.3 0-64 28.7-64 64l0 144-48 0c-35.3 0-64-28.7-64-64L0 64zm384 64l-128 0L256 0 384 128zM176 352l32 0c30.9 0 56 25.1 56 56s-25.1 56-56 56l-16 0 0 32c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-48 0-80c0-8.8 7.2-16 16-16zm32 80c13.3 0 24-10.7 24-24s-10.7-24-24-24l-16 0 0 48 16 0zm96-80l32 0c26.5 0 48 21.5 48 48l0 64c0 26.5-21.5 48-48 48l-32 0c-8.8 0-16-7.2-16-16l0-128c0-8.8 7.2-16 16-16zm32 128c8.8 0 16-7.2 16-16l0-64c0-8.8-7.2-16-16-16l-16 0 0 96 16 0zm80-112c0-8.8 7.2-16 16-16l48 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-32 0 0 32 32 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-32 0 0 48c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-64 0-64z"/></svg>
-                        Download CV
-                    </a>
-                    <span class="hero-action-divider" aria-hidden="true"></span>
-                    <!-- Icons: Font Awesome Free 6.5.2, CC BY 4.0 (fontawesome.com/license/free) -->
-                    <div id="social-links" aria-label="Research and social profiles">
-                        <div class="hero-contact-line">
-                            <a href="https://scholar.google.com/citations?user=uFBIGFYAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M390.9 298.5c0 0 0 .1 .1 .1c9.2 19.4 14.4 41.1 14.4 64C405.3 445.1 338.5 512 256 512s-149.3-66.9-149.3-149.3c0-22.9 5.2-44.6 14.4-64h0c1.7-3.6 3.6-7.2 5.6-10.7c4.4-7.6 9.4-14.7 15-21.3c27.4-32.6 68.5-53.3 114.4-53.3c33.6 0 64.6 11.1 89.6 29.9c9.1 6.9 17.4 14.7 24.8 23.5c5.6 6.6 10.6 13.8 15 21.3c2 3.4 3.8 7 5.5 10.5zm26.4-18.8c-30.1-58.4-91-98.4-161.3-98.4s-131.2 40-161.3 98.4L0 202.7 256 0 512 202.7l-94.7 77.1z"/></svg></a>
-                            <a href="https://orcid.org/0000-0002-9717-1441" target="_blank" rel="noopener noreferrer" aria-label="ORCID" title="ORCID"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M294.75 188.19h-45.92V342h47.47c67.62 0 83.12-51.34 83.12-76.91 0-41.64-26.54-76.9-84.67-76.9zM256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm-80.79 360.76h-29.84v-207.5h29.84zm-14.92-231.14a19.57 19.57 0 1 1 19.57-19.57 19.64 19.64 0 0 1-19.57 19.57zM300 369h-81V161.26h80.6c76.73 0 110.44 54.83 110.44 103.85C410 318.39 368.38 369 300 369z"/></svg></a>
-                            <a href="https://www.scopus.com/authid/detail.uri?authorId=57211408210" target="_blank" rel="noopener noreferrer" aria-label="Publications" title="Publications"><svg class="icon" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M249.6 471.5c10.8 3.8 22.4-4.1 22.4-15.5V78.6c0-4.2-1.6-8.4-5-11C247.4 52 202.4 32 144 32C93.5 32 46.3 45.3 18.1 56.1C6.8 60.5 0 71.7 0 83.8V454.1c0 11.9 12.8 20.2 24.1 16.5C55.6 460.1 105.5 448 144 448c33.9 0 79 14 105.6 23.5zm76.8 0C353 462 398.1 448 432 448c38.5 0 88.4 12.1 119.9 22.6c11.3 3.8 24.1-4.6 24.1-16.5V83.8c0-12.1-6.8-23.3-18.1-27.6C529.7 45.3 482.5 32 432 32c-58.4 0-103.4 20-123 35.6c-3.3 2.6-5 6.8-5 11V456c0 11.4 11.7 19.3 22.4 15.5z"/></svg></a>
-                            <a href="https://www.linkedin.com/in/vittorio-guida-058437128/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg></a>
-                            <a href="https://github.com/vittorioguida" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="icon" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <section class="row" aria-labelledby="lines-heading">
+    <h2 id="lines-heading">Research</h2>
+    <div>
+      <ul class="lines">
+        <li>
+          <h3><a href="research.html?topic=ai">Human-AI interaction</a></h3>
+          <p>How people use advice from large language models, and when that advice improves their decisions.</p>
+        </li>
+        <li>
+          <h3><a href="research.html?topic=sustainability">Sustainability across generations</a></h3>
+          <p>How today’s choices shape what is left for future generations, and which institutions support long-term cooperation.</p>
+        </li>
+        <li>
+          <h3><a href="research.html?topic=organizations">Organizational search and learning</a></h3>
+          <p>How firms and individuals explore, imitate, and adapt, studied with agent-based and NK models.</p>
+        </li>
+      </ul>
+      <dl class="facts">
+        <div><dt>Interests</dt><dd>Behavioral economics, behavioral strategy, learning, social norms</dd></div>
+        <div><dt>Methods</dt><dd>Laboratory and online experiments, intergenerational experiments, modeling and simulations</dd></div>
+      </dl>
+    </div>
+  </section>
 
-            <figure id="image-container" class="hero-portrait">
-                <img src="images/Index/vittorio_guida.jpg" alt="Portrait of Vittorio Guida">
-            </figure>
-        </div>
+  <section class="row" aria-labelledby="selected-heading">
+    <h2 id="selected-heading">Selected papers</h2>
+    <div>
+      <ul class="entries">
+        <li class="entry">
+          <h3 class="entry-title"><a href="research.html#pub3">Building sustainable futures through soft institutional interventions in the climate change context: An intergenerational experiment</a></h3>
+          <p class="entry-authors"><strong>V. Guida</strong>, K. Klaser, L. Mittone</p>
+          <p class="entry-venue">Futures, 2025</p>
+        </li>
+        <li class="entry">
+          <h3 class="entry-title"><a href="research.html#pub2">Innovative search and imitation heuristics: an agent-based simulation study</a></h3>
+          <p class="entry-authors"><strong>V. Guida</strong>, L. Mittone, A. Morreale</p>
+          <p class="entry-venue">Journal of Economic Interaction and Coordination, 2024</p>
+        </li>
+        <li class="entry">
+          <h3 class="entry-title"><a href="research.html#wp3">Can AI Curb the Disposition Effect? An Experimental Study with ChatGPT</a></h3>
+          <p class="entry-authors">M. Benuzzi, A. Morreale, <strong>V. Guida</strong>, L. Mittone</p>
+          <p class="entry-venue entry-venue--plain">Working paper</p>
+        </li>
+      </ul>
+      <p class="more"><a href="research.html">All papers and talks</a></p>
+    </div>
+  </section>
 
-        <div class="hero-interest-tags" aria-label="Research interests">
-            <span class="hero-interest-tag"><sup>[01]</sup> Behavioral Economics</span>
-            <span class="hero-interest-tag"><sup>[02]</sup> Human-AI Interaction</span>
-            <span class="hero-interest-tag"><sup>[03]</sup> Behavioral Strategy</span>
-            <span class="hero-interest-tag"><sup>[04]</sup> Learning</span>
-            <span class="hero-interest-tag"><sup>[05]</sup> Social Norms</span>
-            <span class="hero-interest-tag"><sup>[06]</sup> Modeling and Simulations</span>
-            <span class="hero-interest-tag"><sup>[07]</sup> Laboratory and Online Experiments</span>
-        </div>
-
-        <div class="now-block">
-            <h2 class="section-title">Currently</h2>
-            <dl class="now-list">
-                <div class="now-item">
-                    <dt>Position</dt>
-                    <dd>Postdoctoral Research Fellow, Vilnius University</dd>
-                </div>
-                <div class="now-item">
-                    <dt>Latest paper</dt>
-                    <dd><a href="research.html#journal-articles">Building sustainable futures through soft institutional interventions in the climate change context</a> <span class="now-meta">Futures, 2025</span></dd>
-                </div>
-                <div class="now-item">
-                    <dt>Latest talk</dt>
-                    <dd><a href="research.html#talks">Overlapping Generations and Common-Pool Resources</a> <span class="now-meta">Trento, February 2026</span></dd>
-                </div>
-            </dl>
-        </div>
-    </section>
-
+  <section class="row" aria-labelledby="talk-heading">
+    <h2 id="talk-heading">Latest talk</h2>
+    <div class="entry">
+      <h3 class="entry-title"><a href="research.html#talks">Overlapping Generations and Common-Pool Resources</a></h3>
+      <p class="entry-authors">School of Innovation, University of Trento</p>
+      <p class="talk-when">February 2026, Trento, Italy</p>
+    </div>
+  </section>
 </main>
 
-<footer>
-    <div class="footer-contacts">
-        <div class="footer-contact-item">
-            <span class="footer-label">Email</span>
-            <a class="js-email" data-email-user="vittorio.guida" data-email-domain="evaf.vu.lt">vittorio.guida[at]evaf.vu.lt</a>
-        </div>
-        <div class="footer-contact-item">
-            <span class="footer-label">Affiliation</span>
-            <span>Vilnius University, <a href="https://www.evaf.vu.lt/en/" target="_blank" rel="noopener noreferrer">Faculty of Economics and Business Administration</a></span>
-        </div>
-        <div class="footer-contact-item footer-links">
-            <span class="footer-label">Profiles</span>
-            <a href="https://scholar.google.com/citations?user=uFBIGFYAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-            <a href="https://orcid.org/0000-0002-9717-1441" target="_blank" rel="noopener noreferrer">ORCID</a>
-            <a href="https://www.linkedin.com/in/vittorio-guida-058437128/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://github.com/vittorioguida" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-    </div>
-    <p class="footer-copy">&copy; <span id="current-year">2026</span> Vittorio Guida</p>
+<footer class="site-footer">
+  <div>
+    <p><a class="js-email" data-email-user="vittorio.guida" data-email-domain="evaf.vu.lt">vittorio.guida[at]evaf.vu.lt</a></p>
+    <p><a href="https://www.evaf.vu.lt/en/" target="_blank" rel="noopener noreferrer">Faculty of Economics and Business Administration</a>, Vilnius University</p>
+  </div>
+  <ul class="link-list">
+    <li><a href="https://scholar.google.com/citations?user=uFBIGFYAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+    <li><a href="https://www.scopus.com/authid/detail.uri?authorId=57211408210" target="_blank" rel="noopener noreferrer">Scopus</a></li>
+    <li><a href="https://orcid.org/0000-0002-9717-1441" target="_blank" rel="noopener noreferrer">ORCID</a></li>
+    <li><a href="https://www.linkedin.com/in/vittorio-guida-058437128/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    <li><a href="https://github.com/vittorioguida" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+  </ul>
+  <p class="footer-copy">&copy; <span id="current-year">2026</span> Vittorio Guida</p>
 </footer>
-<script src="Scripts/script.js"></script>
+
+<script src="Scripts/script.js?v=2"></script>
 </body>
 </html>

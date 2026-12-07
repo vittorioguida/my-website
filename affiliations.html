@@ -13,158 +13,122 @@
   <meta property="og:url" content="https://www.vittorioguida.it/affiliations.html">
   <meta property="og:image" content="https://www.vittorioguida.it/images/Index/vittorio_guida.jpg">
   <meta name="twitter:card" content="summary_large_image">
-
+  <meta name="theme-color" content="#fbfcfd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13161b" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/roboto-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light-theme')}catch(e){}</script>
-  <link rel="stylesheet" href="Styles/style.css">
+  <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme-choice');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="Styles/style.css?v=2">
 </head>
 
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<header>
-  <div id="site-name">
-    <a href="index.html">
-      <span class="logo-mark">~/vg</span>
-    </a>
-  </div>
-  <div class="header-right">
-    <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="research.html">Research</a></li>
-        <li><a href="affiliations.html" aria-current="page">Affiliations</a></li>
-      </ul>
-    </nav>
-    <button id="theme-toggle" aria-label="Toggle dark and light theme"><span class="theme-dot theme-dot--dark"></span>Dark</button>
-  </div>
+<header class="site-header">
+  <a class="logo-mark" href="index.html" aria-label="Vittorio Guida, home">~/vg</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="affiliations.html" aria-current="page">Affiliations</a></li>
+    </ul>
+  </nav>
+  <button id="theme-toggle" class="js-only" type="button" aria-label="Switch theme">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+  </button>
 </header>
 
-<main class="affiliations-main">
-    <h1 class="sr-only">Affiliations</h1>
+<main id="main">
+  <h1>Affiliations</h1>
 
-    <section class="affiliations-group affiliations-group--current" aria-labelledby="aff-current">
-      <h2 class="section-title" id="aff-current">Current position</h2>
-      <div class="affiliations-compact">
-        <article class="affiliation-mini affiliation-mini-vilnius">
-          <div class="mini-plate">
-            <a href="https://www.vu.lt/en/" target="_blank" rel="noopener noreferrer" aria-label="Visit Vilnius University website">
-              <img src="images/Affiliations/VU_uni_logo.png" alt="Vilnius University logo">
-            </a>
-          </div>
-          <div class="mini-body">
-            <p class="aff-role">Postdoctoral Research Fellow · Since August 2026</p>
-            <h3><a href="https://www.vu.lt/en/" target="_blank" rel="noopener noreferrer">Vilnius University</a></h3>
-            <p class="aff-meta"><a href="https://www.evaf.vu.lt/en/" target="_blank" rel="noopener noreferrer">Faculty of Economics and Business Administration</a></p>
-          </div>
-        </article>
-      </div>
-    </section>
+  <section class="row" aria-labelledby="aff-positions">
+    <h2 id="aff-positions">Current position</h2>
+    <ul class="affiliations">
+      <li class="affiliation">
+        <span class="logo-plate"><img src="images/Affiliations/VU_uni_logo.png" alt="" width="564" height="255"></span>
+        <div>
+          <h3><a href="https://www.vu.lt/en/" target="_blank" rel="noopener noreferrer">Vilnius University</a></h3>
+          <p class="aff-role">Postdoctoral Research Fellow</p>
+          <p class="aff-meta"><a href="https://www.evaf.vu.lt/en/" target="_blank" rel="noopener noreferrer">Faculty of Economics and Business Administration</a>, Vilnius, Lithuania</p>
+        </div>
+        <p class="aff-when">Since Aug 2026</p>
+      </li>
+    </ul>
+  </section>
 
-    <section class="affiliations-group affiliations-group--grid" aria-labelledby="aff-networks">
-      <h2 class="section-title" id="aff-networks">Labs &amp; research networks</h2>
-      <div class="affiliations-compact">
-        <article class="affiliation-mini affiliation-mini-ceel">
-          <div class="mini-plate">
-            <a href="https://www-ceel.economia.unitn.it/" target="_blank" rel="noopener noreferrer" aria-label="Visit CEEL website">
-              <img src="images/Affiliations/ceel.png" alt="CEEL logo">
-            </a>
-          </div>
-          <div class="mini-body">
-            <p class="aff-role">PhD &amp; Postdoctoral Researcher</p>
-            <h3><a href="https://www-ceel.economia.unitn.it/" target="_blank" rel="noopener noreferrer">Cognitive and Experimental Economics Laboratory (CEEL)</a></h3>
-            <p class="aff-meta">University of Trento · Trento, Italy</p>
-          </div>
-        </article>
-        <article class="affiliation-mini affiliation-mini-viipuri">
-          <div class="mini-plate">
-            <a href="https://www.lut.fi/en/research-groups/viipuri-lab-behavioral-and-experimental-research" target="_blank" rel="noopener noreferrer" aria-label="Visit Viipuri Lab website">
-              <img src="images/Affiliations/viipuri.png" alt="Viipuri Lab logo">
-            </a>
-          </div>
-          <div class="mini-body">
-            <p class="aff-role">Research Collaboration</p>
-            <h3><a href="https://www.lut.fi/en/research-groups/viipuri-lab-behavioral-and-experimental-research" target="_blank" rel="noopener noreferrer">Viipuri Lab for Behavioral and Experimental Research</a></h3>
-            <p class="aff-meta">LUT Business School · Lappeenranta, Finland</p>
-          </div>
-        </article>
-        <article class="affiliation-mini affiliation-mini-tom">
-          <div class="mini-plate">
-            <a href="https://sites.google.com/view/tomsociety/home" target="_blank" rel="noopener noreferrer" aria-label="Visit TOM Society website">
-              <img src="images/Affiliations/TOM_logo.png" alt="TOM Society logo">
-            </a>
-          </div>
-          <div class="mini-body">
-            <p class="aff-role">Member · Since 2023</p>
-            <h3><a href="https://sites.google.com/view/tomsociety/home" target="_blank" rel="noopener noreferrer">TOM Society</a></h3>
-            <p class="aff-meta">International research community in organization and management</p>
-          </div>
-        </article>
-      </div>
-    </section>
+  <section class="row" aria-labelledby="aff-networks">
+    <h2 id="aff-networks">Labs and networks</h2>
+    <ul class="affiliations">
+      <li class="affiliation">
+        <span class="logo-plate"><img src="images/Affiliations/ceel.png" alt="" width="243" height="236"></span>
+        <div>
+          <h3><a href="https://www-ceel.economia.unitn.it/" target="_blank" rel="noopener noreferrer">Cognitive and Experimental Economics Laboratory (CEEL)</a></h3>
+          <p class="aff-meta">University of Trento, Trento, Italy</p>
+        </div>
+      </li>
+      <li class="affiliation">
+        <span class="logo-plate"><img src="images/Affiliations/viipuri.png" alt="" width="674" height="346"></span>
+        <div>
+          <h3><a href="https://www.lut.fi/en/research-groups/viipuri-lab-behavioral-and-experimental-research" target="_blank" rel="noopener noreferrer">Viipuri Lab for Behavioral and Experimental Research</a></h3>
+          <p class="aff-role">Research collaboration</p>
+          <p class="aff-meta">LUT Business School, Lappeenranta, Finland</p>
+        </div>
+      </li>
+      <li class="affiliation">
+        <span class="logo-plate"><img src="images/Affiliations/TOM_logo.png" alt="" width="900" height="301"></span>
+        <div>
+          <h3><a href="https://sites.google.com/view/tomsociety/home" target="_blank" rel="noopener noreferrer">TOM Society</a></h3>
+          <p class="aff-role">Member</p>
+          <p class="aff-meta">International research community in organization and management</p>
+        </div>
+        <p class="aff-when">Since 2023</p>
+      </li>
+    </ul>
+  </section>
 
-    <section class="affiliations-group affiliations-group--grid" aria-labelledby="aff-collabs">
-      <h2 class="section-title" id="aff-collabs">Ongoing and past collaborations</h2>
-      <div class="affiliations-compact">
-        <article class="affiliation-mini affiliation-mini-unitn">
-          <div class="mini-plate">
-            <a href="https://www.unitn.it/" target="_blank" rel="noopener noreferrer" aria-label="Visit University of Trento website">
-              <img src="images/Affiliations/Unitrento.jpg" alt="University of Trento logo">
-            </a>
-          </div>
-          <div class="mini-body">
-            <p class="aff-role">Postdoctoral Researcher · 2023 — 2026</p>
-            <h3><a href="https://www.unitn.it/" target="_blank" rel="noopener noreferrer">University of Trento</a></h3>
-            <p class="aff-meta">Department of Economics and Management · Trento, Italy</p>
-          </div>
-        </article>
-        <article class="affiliation-mini affiliation-mini-cnr">
-          <div class="mini-plate">
-            <a href="https://www.cnr.it/" target="_blank" rel="noopener noreferrer" aria-label="Visit the Laboratory for Agent-Based Social Simulation at CNR">
-              <img src="images/Affiliations/ABSS.png" alt="Laboratory for Agent-Based Social Simulation logo">
-            </a>
-          </div>
-          <div class="mini-body">
-            <h3><a href="https://www.cnr.it/" target="_blank" rel="noopener noreferrer">Laboratory for Agent-Based Social Simulation</a></h3>
-            <p class="aff-meta">Consiglio Nazionale delle Ricerche (CNR) · Rome, Italy</p>
-          </div>
-        </article>
-        <article class="affiliation-mini affiliation-mini-padova">
-          <div class="mini-plate">
-            <a href="https://www.unipd.it/" target="_blank" rel="noopener noreferrer" aria-label="Visit University of Padova website">
-              <img src="images/Affiliations/unipd.png" alt="University of Padova logo">
-            </a>
-          </div>
-          <div class="mini-body">
-            <h3><a href="https://www.unipd.it/" target="_blank" rel="noopener noreferrer">University of Padova</a></h3>
-            <p class="aff-meta">Padova, Italy</p>
-          </div>
-        </article>
-      </div>
-    </section>
+  <section class="row" aria-labelledby="aff-collabs">
+    <h2 id="aff-collabs">Collaborations</h2>
+    <ul class="affiliations">
+      <li class="affiliation">
+        <span class="logo-plate"><img src="images/Affiliations/Unitrento.jpg" alt="" width="1535" height="476"></span>
+        <div>
+          <h3><a href="https://www.unitn.it/" target="_blank" rel="noopener noreferrer">University of Trento</a></h3>
+          <p class="aff-meta">Department of Economics and Management, Trento, Italy</p>
+        </div>
+      </li>
+      <li class="affiliation">
+        <span class="logo-plate"><img src="images/Affiliations/ABSS.png" alt="" width="245" height="237"></span>
+        <div>
+          <h3><a href="https://www.cnr.it/" target="_blank" rel="noopener noreferrer">Laboratory for Agent-Based Social Simulation</a></h3>
+          <p class="aff-meta">Consiglio Nazionale delle Ricerche (CNR), Rome, Italy</p>
+        </div>
+      </li>
+      <li class="affiliation">
+        <span class="logo-plate"><img src="images/Affiliations/unipd.png" alt="" width="656" height="237"></span>
+        <div>
+          <h3><a href="https://www.unipd.it/" target="_blank" rel="noopener noreferrer">University of Padova</a></h3>
+          <p class="aff-meta">Padova, Italy</p>
+        </div>
+      </li>
+    </ul>
+  </section>
 </main>
 
-<footer>
-    <div class="footer-contacts">
-        <div class="footer-contact-item">
-            <span class="footer-label">Email</span>
-            <a class="js-email" data-email-user="vittorio.guida" data-email-domain="evaf.vu.lt">vittorio.guida[at]evaf.vu.lt</a>
-        </div>
-        <div class="footer-contact-item">
-            <span class="footer-label">Affiliation</span>
-            <span>Vilnius University, <a href="https://www.evaf.vu.lt/en/" target="_blank" rel="noopener noreferrer">Faculty of Economics and Business Administration</a></span>
-        </div>
-        <div class="footer-contact-item footer-links">
-            <span class="footer-label">Profiles</span>
-            <a href="https://scholar.google.com/citations?user=uFBIGFYAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-            <a href="https://orcid.org/0000-0002-9717-1441" target="_blank" rel="noopener noreferrer">ORCID</a>
-            <a href="https://www.linkedin.com/in/vittorio-guida-058437128/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://github.com/vittorioguida" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-    </div>
-    <p class="footer-copy">&copy; <span id="current-year">2026</span> Vittorio Guida</p>
+<footer class="site-footer">
+  <div>
+    <p><a class="js-email" data-email-user="vittorio.guida" data-email-domain="evaf.vu.lt">vittorio.guida[at]evaf.vu.lt</a></p>
+    <p><a href="https://www.evaf.vu.lt/en/" target="_blank" rel="noopener noreferrer">Faculty of Economics and Business Administration</a>, Vilnius University</p>
+  </div>
+  <ul class="link-list">
+    <li><a href="https://scholar.google.com/citations?user=uFBIGFYAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+    <li><a href="https://www.scopus.com/authid/detail.uri?authorId=57211408210" target="_blank" rel="noopener noreferrer">Scopus</a></li>
+    <li><a href="https://orcid.org/0000-0002-9717-1441" target="_blank" rel="noopener noreferrer">ORCID</a></li>
+    <li><a href="https://www.linkedin.com/in/vittorio-guida-058437128/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    <li><a href="https://github.com/vittorioguida" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+  </ul>
+  <p class="footer-copy">&copy; <span id="current-year">2026</span> Vittorio Guida</p>
 </footer>
 
-<script src="Scripts/script.js"></script>
+<script src="Scripts/script.js?v=2"></script>
 </body>
 </html>

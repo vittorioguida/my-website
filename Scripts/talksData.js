@@ -37,7 +37,7 @@ window.TALKS = [
         desc: "I gave a presentation on experimental methods in Economics research within a broad two-days event on economic analysis of law.",
         long_desc: `I gave a presentation on experimental methods in Economics research within a broad two-days event on economic analysis of law.`,
         img: "images/Talks/giuri_trento.jpg",
-        featured: true
+        featured: false
     },
 
 

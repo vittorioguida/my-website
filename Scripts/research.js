@@ -1,226 +1,227 @@
-// Research page: builds publications (Scripts/publicationsData.js) and
-// talks (Scripts/talksData.js) from data. Without JavaScript the page shows
-// the static <noscript> copies instead.
-document.addEventListener('DOMContentLoaded', () => {
-  const pubs = typeof publications !== 'undefined' ? [...publications] : [];
-  const talks = Array.isArray(window.TALKS) ? [...window.TALKS] : [];
-
-  const MONTH_NAMES = [
+// Research page. The HTML for papers and talks is built here from
+// Scripts/publicationsData.js and Scripts/talksData.js. tools/build.js uses the
+// same functions to write a static copy into research.html, so the page also
+// works without JavaScript and search engines see the full list.
+const ResearchView = (() => {
+  const MONTHS = [
     'January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December'
   ];
 
-  function el(tag, className, text) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text != null) node.textContent = text;
-    return node;
+  const esc = (text) => String(text == null ? '' : text).trim()
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  // ── Papers ─────────────────────────────────────────────────
+
+  const paperUrl = (pub) => (pub.doi ? `https://doi.org/${pub.doi}` : pub.link);
+
+  const highlightMe = (authors) =>
+    esc(authors).replace(/V\. Guida/g, '<strong>$&</strong>');
+
+  function bibtex(pub) {
+    const surname = pub.fullAuthors[0].split(',')[0].toLowerCase();
+    const word = (pub.title.match(/[A-Za-z]{5,}/) || ['paper'])[0].toLowerCase();
+    const fields = [
+      ['title', `{${pub.title.trim()}}`],
+      ['author', pub.fullAuthors.join(' and ')],
+      ['journal', pub.journal],
+      ['year', pub.year],
+      ['volume', pub.volume],
+      ['number', pub.number],
+      ['pages', pub.pages && pub.pages.replace('-', '--')],
+      ['doi', pub.doi],
+      ['url', pub.doi ? null : pub.link]
+    ].filter(([, value]) => value);
+    const body = fields.map(([key, value]) => `  ${key} = {${value}}`).join(',\n');
+    return `@article{${surname}${pub.year}${word},\n${body}\n}`;
   }
 
-  // ── Publications ───────────────────────────────────────────
-
-  function externalLink(href, label, title) {
-    const link = el('a', 'chip', label);
-    link.href = href;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.setAttribute('aria-label', `${label}: ${title}`);
-    link.append(' ');
-    const arrow = el('span', null, '↗');
-    arrow.setAttribute('aria-hidden', 'true');
-    link.append(arrow);
-    return link;
-  }
-
-  function abstractToggle(pub, title) {
-    const id = `abstract-${pub.id}`;
-    const button = el('button', 'chip', 'Abstract');
-    button.type = 'button';
-    button.setAttribute('aria-expanded', 'false');
-    button.setAttribute('aria-controls', id);
-    button.setAttribute('aria-label', `Abstract: ${title}`);
-
-    const panel = el('p', 'abstract-text', pub.abstract.trim());
-    panel.id = id;
-    panel.hidden = true;
-
-    button.addEventListener('click', () => {
-      const open = button.getAttribute('aria-expanded') === 'true';
-      button.setAttribute('aria-expanded', String(!open));
-      panel.hidden = open;
-    });
-    return { button, panel };
-  }
-
-  function createEntry(pub, published) {
-    const title = pub.title.trim();
-    const item = el('li', 'entry');
-    if (pub.id) item.id = pub.id;
-
-    item.append(el('p', 'entry-title', title));
-    if (published && pub.journal) item.append(el('p', 'entry-venue', pub.journal));
-    if (pub.authors) item.append(el('p', 'entry-authors', pub.authors));
-
-    const actions = el('div', 'entry-actions');
-    let panel = null;
-    if (published && pub.link) {
-      const label = /\.pdf(\?|#|$)/i.test(pub.link) ? 'PDF' : 'Paper';
-      actions.append(externalLink(pub.link, label, title));
+  function entry(pub) {
+    const title = esc(pub.title);
+    const url = paperUrl(pub);
+    const external = 'target="_blank" rel="noopener noreferrer"';
+    const actions = [];
+    if (pub.doi) {
+      actions.push(`<a class="action" href="${esc(url)}" ${external} aria-label="DOI: ${title}">DOI</a>`);
+    } else if (url) {
+      const label = /\.pdf(\?|#|$)/i.test(url) ? 'PDF' : 'Paper';
+      actions.push(`<a class="action" href="${esc(url)}" ${external} aria-label="${label}: ${title}">${label}</a>`);
     }
-    if (pub.abstract && pub.abstract.trim()) {
-      const toggle = abstractToggle(pub, title);
-      actions.append(toggle.button);
-      panel = toggle.panel;
+    if (esc(pub.abstract)) {
+      actions.push(`<button class="action js-only" type="button" aria-expanded="false" aria-controls="abstract-${pub.id}" aria-label="Abstract: ${title}">Abstract</button>`);
     }
-    if (actions.children.length) item.append(actions);
-    if (panel) item.append(panel);
-    return item;
+    if (pub.fullAuthors) {
+      actions.push(`<button class="action js-only" type="button" data-bibtex="${pub.id}" aria-label="Copy BibTeX: ${title}">Copy BibTeX</button>`);
+    }
+
+    return [
+      `<li class="entry" id="${pub.id}" data-topics="${(pub.topics || []).join(' ')}">`,
+      `<h3 class="entry-title">${url ? `<a href="${esc(url)}" ${external}>${title}</a>` : title}</h3>`,
+      `<p class="entry-authors">${highlightMe(pub.authors)}</p>`,
+      pub.type === 'Journal Article' ? `<p class="entry-venue">${esc(pub.journal)}</p>` : '',
+      actions.length ? `<div class="entry-actions">${actions.join('')}</div>` : '',
+      esc(pub.abstract) ? `<p class="abstract-text" id="abstract-${pub.id}" hidden>${esc(pub.abstract)}</p>` : '',
+      '</li>'
+    ].join('');
   }
 
-  function renderPublishedByYear(container, items) {
-    let currentYear;
-    let list;
-    items.forEach((pub) => {
-      const year = pub.year ? String(pub.year) : 'Undated';
-      if (year !== currentYear) {
-        currentYear = year;
-        container.append(el('h3', 'year', year));
-        list = el('ul', 'entries');
-        container.append(list);
-      }
-      list.append(createEntry(pub, true));
-    });
+  // Newest year first; within a year, the highest id first.
+  const byYearThenId = (a, b) =>
+    (b.year || 0) - (a.year || 0) || String(b.id).localeCompare(String(a.id));
+
+  // [{ year, html }] → one block per year, in the order given.
+  function groupByYear(items) {
+    const groups = new Map();
+    items.forEach(({ year, html }) => groups.set(year, (groups.get(year) || '') + html));
+    return [...groups].map(([year, html]) =>
+      `<div class="year-group"><p class="year">${year}</p><ul class="entries">${html}</ul></div>`).join('\n');
   }
 
-  function renderList(container, items) {
-    items.forEach((pub) => container.append(createEntry(pub, false)));
+  function published(pubs) {
+    return groupByYear(pubs.filter((p) => p.type === 'Journal Article').sort(byYearThenId)
+      .map((pub) => ({ year: pub.year, html: entry(pub) })));
   }
 
-  const byYearThenId = (a, b) => {
-    const diff = (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0);
-    return diff !== 0 ? diff : String(b.id || '').localeCompare(String(a.id || ''));
-  };
-  const sorted = [...pubs].sort(byYearThenId);
-
-  const published = document.getElementById('journal-articles-container');
-  if (published) renderPublishedByYear(published, sorted.filter((p) => p.type === 'Journal Article'));
-
-  const working = document.getElementById('working-papers-container');
-  if (working) renderList(working, sorted.filter((p) => p.type === 'Working Paper'));
-
-  const progress = document.getElementById('work-in-progress-container');
-  if (progress) renderList(progress, pubs.filter((p) => p.type === 'Work in Progress'));
+  const list = (items) => `<ul class="entries">${items.map(entry).join('\n')}</ul>`;
+  const working = (pubs) => list(pubs.filter((p) => p.type === 'Working Paper').sort(byYearThenId));
+  const progress = (pubs) => list(pubs.filter((p) => p.type === 'Work in Progress'));
 
   // ── Talks ──────────────────────────────────────────────────
 
-  const MONTHS = Object.fromEntries(MONTH_NAMES.map((name, i) => [name.toLowerCase(), i]));
-
-  function parseTalkDate(value) {
-    if (!value) return 0;
-    const parsed = Date.parse(value);
-    if (!Number.isNaN(parsed)) return parsed;
-
-    const text = String(value).trim().toLowerCase();
-    const monthYear = text.match(/(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{4})/);
-    if (monthYear) return new Date(Number(monthYear[2]), MONTHS[monthYear[1]], 1).getTime();
-
-    const yearOnly = text.match(/(\d{4})/);
-    return yearOnly ? new Date(Number(yearOnly[1]), 0, 1).getTime() : 0;
+  // Accepts "2025-11-07" and "February 2026".
+  function parseDate(value) {
+    const iso = String(value).match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/);
+    if (iso) return { year: Number(iso[1]), month: Number(iso[2]) - 1, day: Number(iso[3] || 0) };
+    const [month, year] = String(value).trim().split(/\s+/);
+    return { year: Number(year), month: MONTHS.indexOf(month), day: 0 };
   }
 
-  // "2025-11-07" reads badly in a caption; show "November 2025".
-  // Values already written as "February 2026" pass through.
-  function formatTalkDate(value) {
-    if (!value) return '';
-    const text = String(value).trim();
-    const iso = text.match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/);
-    if (!iso) return text;
-    const month = MONTH_NAMES[Number(iso[2]) - 1];
-    return month ? `${month} ${iso[1]}` : iso[1];
+  const sortTalks = (talks) => talks
+    .map((talk) => ({ talk, date: parseDate(talk.date) }))
+    .sort((a, b) => b.date.year - a.date.year || b.date.month - a.date.month || b.date.day - a.date.day);
+
+  // The three most recent talks marked `featured` get a photo.
+  function talkPhotos(talks) {
+    const photos = sortTalks(talks).filter(({ talk }) => talk.featured && talk.img).slice(0, 3);
+    return photos.map(({ talk, date }) => {
+      const position = talk.imgPos ? ` style="object-position:${esc(talk.imgPos)}"` : '';
+      const place = esc(talk.location).split(',')[0];
+      return `<figure class="talk-photo"><img src="${esc(talk.img)}" alt="Vittorio Guida presenting in ${place}" loading="lazy" decoding="async"${position}><figcaption>${place}, ${MONTHS[date.month]} ${date.year}</figcaption></figure>`;
+    }).join('\n');
   }
 
-  function createTalk(talk) {
-    const card = el('li', 'talk-card');
+  function talkList(talks) {
+    return groupByYear(sortTalks(talks).map(({ talk, date }) => ({
+      year: date.year,
+      html: [
+        '<li class="entry talk">',
+        `<h3 class="entry-title">${esc(talk.title)}</h3>`,
+        `<p class="entry-authors">${[talk.event, talk.venue].filter(Boolean).map(esc).join(', ')}</p>`,
+        `<p class="talk-when">${MONTHS[date.month]} ${date.year}, ${esc(talk.location)}</p>`,
+        '</li>'
+      ].join('')
+    })));
+  }
 
-    const photo = el('figure', 'talk-photo');
-    if (talk.img) {
-      const img = document.createElement('img');
-      img.src = talk.img;
-      img.alt = talk.title || 'Talk photo';
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      if (talk.imgPos) img.style.objectPosition = talk.imgPos;
-      photo.append(img);
-    } else {
-      photo.setAttribute('aria-hidden', 'true');
+  // Container id → HTML.
+  const sections = (pubs, talks) => ({
+    'published-list': published(pubs),
+    'working-list': working(pubs),
+    'progress-list': progress(pubs),
+    'talk-photos': talkPhotos(talks),
+    'talk-list': talkList(talks)
+  });
+
+  return { sections, bibtex, paperUrl };
+})();
+
+if (typeof module !== 'undefined') module.exports = ResearchView;
+
+if (typeof document !== 'undefined') {
+  Object.entries(ResearchView.sections(publications, window.TALKS)).forEach(([id, html]) => {
+    document.getElementById(id).innerHTML = html;
+  });
+
+  const status = document.getElementById('research-status');
+
+  // ── Abstracts and BibTeX ───────────────────────────────────
+
+  document.querySelector('.research-content').addEventListener('click', async (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+
+    const panelId = button.getAttribute('aria-controls');
+    if (panelId) {
+      const panel = document.getElementById(panelId);
+      panel.hidden = !panel.hidden;
+      button.setAttribute('aria-expanded', String(!panel.hidden));
     }
-    card.append(photo);
 
-    if (talk.date) card.append(el('p', 'talk-date', formatTalkDate(talk.date)));
-    card.append(el('h4', 'talk-title', talk.title || ''));
-
-    const where = [talk.event, talk.venue].filter(Boolean).join(' · ');
-    if (where) card.append(el('p', 'talk-event', where));
-    if (talk.location) card.append(el('p', 'talk-place', talk.location));
-    return card;
-  }
-
-  const talksContainer = document.getElementById('talks-container');
-  if (talksContainer && talks.length) {
-    const ordered = talks
-      .map((talk) => ({ talk, time: parseTalkDate(talk.date) }))
-      .sort((a, b) => b.time - a.time);
-
-    let currentYear;
-    let grid;
-    ordered.forEach(({ talk, time }) => {
-      const year = time ? String(new Date(time).getFullYear()) : 'Undated';
-      if (year !== currentYear) {
-        currentYear = year;
-        talksContainer.append(el('h3', 'year', year));
-        grid = el('ul', 'talk-grid');
-        talksContainer.append(grid);
+    if (button.dataset.bibtex) {
+      const pub = publications.find((p) => p.id === button.dataset.bibtex);
+      let message = 'Copied';
+      try {
+        await navigator.clipboard.writeText(ResearchView.bibtex(pub));
+      } catch (e) {
+        message = 'Copy failed';
       }
-      grid.append(createTalk(talk));
+      button.textContent = message;
+      status.textContent = message;
+      setTimeout(() => { button.textContent = 'Copy BibTeX'; status.textContent = ''; }, 2000);
+    }
+  });
+
+  // ── Topic filter (also reachable as research.html?topic=ai) ─
+
+  const filters = [...document.querySelectorAll('[data-topic]')];
+
+  function applyTopic(topic) {
+    filters.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.topic === topic)));
+    document.querySelectorAll('[data-topics]').forEach((item) => {
+      item.hidden = Boolean(topic) && !item.dataset.topics.split(' ').includes(topic);
+    });
+    // Hide years and sections left with nothing to show.
+    document.querySelectorAll('.papers .year-group, .papers').forEach((group) => {
+      group.hidden = !group.querySelector('[data-topics]:not([hidden])');
+    });
+    document.querySelectorAll('.page-nav a').forEach((link) => {
+      link.hidden = document.querySelector(link.hash).hidden;
     });
   }
 
-  // Links like research.html#pub3 or #talks: scroll once the content exists.
+  filters.forEach((button) => button.addEventListener('click', () => {
+    const { topic } = button.dataset;
+    applyTopic(topic);
+    const count = document.querySelectorAll('[data-topics]:not([hidden])').length;
+    status.textContent = `${count} ${count === 1 ? 'paper' : 'papers'} shown`;
+    window.history.replaceState(null, '', topic ? `?topic=${topic}` : window.location.pathname);
+  }));
+
+  const requested = new URLSearchParams(window.location.search).get('topic');
+  applyTopic(filters.some((b) => b.dataset.topic === requested) ? requested : '');
+
+  // Links like research.html#pub3: scroll again now that the lists are rebuilt.
   if (window.location.hash) {
     const target = document.getElementById(window.location.hash.slice(1));
     if (target) target.scrollIntoView();
   }
 
-  // ── Side navigation active state ───────────────────────────
+  // ── Current section in the page navigation ─────────────────
 
-  const sideNavLinks = document.querySelectorAll('.side-nav-link');
-  const sections = [
-    { id: 'journal-articles', name: 'Published' },
-    { id: 'working-papers', name: 'Working papers' },
-    { id: 'work-in-progress', name: 'In progress' },
-    { id: 'talks', name: 'Talks' }
-  ];
+  const pageLinks = [...document.querySelectorAll('.page-nav a')];
 
-  function updateActiveSideNav() {
-    let activeSection = null;
-    for (const section of sections) {
-      const el = document.getElementById(section.id);
-      if (el) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight / 2) {
-          activeSection = section.id;
-        }
-      }
-    }
-
-    sideNavLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${activeSection}`) {
-        link.classList.add('active');
-      }
+  function markCurrentSection() {
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    const visible = pageLinks.filter((link) => !link.hidden);
+    const passed = visible.filter((link) =>
+      document.querySelector(link.hash).getBoundingClientRect().top < window.innerHeight / 3);
+    const current = atEnd ? visible[visible.length - 1] : passed[passed.length - 1] || visible[0];
+    pageLinks.forEach((link) => {
+      if (link === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
     });
   }
 
-  window.addEventListener('scroll', updateActiveSideNav);
-  updateActiveSideNav();
-});
+  window.addEventListener('scroll', markCurrentSection, { passive: true });
+  markCurrentSection();
+}
