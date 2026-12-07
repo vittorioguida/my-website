@@ -74,7 +74,7 @@ const ResearchView = (() => {
     const groups = new Map();
     items.forEach(({ year, html }) => groups.set(year, (groups.get(year) || '') + html));
     return [...groups].map(([year, html]) =>
-      `<div class="year-group"><p class="year">${year}</p><ul class="entries">${html}</ul></div>`).join('\n');
+      `<div class="year-group" data-year="${year}"><p class="year">${year}</p><ul class="entries">${html}</ul></div>`).join('\n');
   }
 
   function published(pubs) {
@@ -143,6 +143,7 @@ if (typeof document !== 'undefined') {
   });
 
   const status = document.getElementById('research-status');
+  const pageLinks = [...document.querySelectorAll('.page-nav a')];
 
   // ── Abstracts and BibTeX ───────────────────────────────────
 
@@ -171,7 +172,48 @@ if (typeof document !== 'undefined') {
     }
   });
 
-  // ── Topic filter (also reachable as research.html?topic=ai) ─
+  // ── Filters: topic (also research.html?topic=ai) and year ──
+
+  // The year applies to published work only. It opens on the latest year.
+  const yearFilter = document.getElementById('year-filter');
+  const yearGroups = [...document.querySelectorAll('#published-list .year-group')];
+  const ALL = 'all';
+  let chosenYear = null; // null: follow the latest year that has papers
+
+  const hasPapers = (group) => Boolean(group.querySelector('[data-topics]:not([hidden])'));
+
+  function applyYear() {
+    const years = yearGroups.filter(hasPapers).map((group) => group.dataset.year);
+    const year = chosenYear === ALL || years.includes(chosenYear) ? chosenYear : years[0];
+    yearGroups.forEach((group) => {
+      group.hidden = !hasPapers(group) || (year !== ALL && group.dataset.year !== year);
+    });
+    yearFilter.querySelectorAll('button').forEach((button) => {
+      button.hidden = button.dataset.year !== ALL && !years.includes(button.dataset.year);
+      button.setAttribute('aria-pressed', String(button.dataset.year === year));
+    });
+  }
+
+  yearFilter.innerHTML = [...yearGroups.map((group) => group.dataset.year), ALL]
+    .map((year) => `<button type="button" data-year="${year}">${year === ALL ? 'All years' : year}</button>`)
+    .join('');
+
+  const countShown = (selector) => [...document.querySelectorAll(selector)]
+    .filter((item) => !item.closest('[hidden]')).length;
+
+  function announce(selector) {
+    const count = countShown(selector);
+    status.textContent = `${count} ${count === 1 ? 'paper' : 'papers'} shown`;
+  }
+
+  yearFilter.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    chosenYear = button.dataset.year;
+    applyYear();
+    markCurrentSection();
+    announce('#published-list [data-topics]');
+  });
 
   const filters = [...document.querySelectorAll('[data-topic]')];
 
@@ -181,8 +223,9 @@ if (typeof document !== 'undefined') {
       item.hidden = Boolean(topic) && !item.dataset.topics.split(' ').includes(topic);
     });
     // Hide years and sections left with nothing to show.
-    document.querySelectorAll('.papers .year-group, .papers').forEach((group) => {
-      group.hidden = !group.querySelector('[data-topics]:not([hidden])');
+    applyYear();
+    document.querySelectorAll('.papers').forEach((section) => {
+      section.hidden = !hasPapers(section);
     });
     document.querySelectorAll('.page-nav a').forEach((link) => {
       link.hidden = document.querySelector(link.hash).hidden;
@@ -192,23 +235,30 @@ if (typeof document !== 'undefined') {
   filters.forEach((button) => button.addEventListener('click', () => {
     const { topic } = button.dataset;
     applyTopic(topic);
-    const count = document.querySelectorAll('[data-topics]:not([hidden])').length;
-    status.textContent = `${count} ${count === 1 ? 'paper' : 'papers'} shown`;
+    markCurrentSection();
+    announce('[data-topics]');
     window.history.replaceState(null, '', topic ? `?topic=${topic}` : window.location.pathname);
   }));
 
   const requested = new URLSearchParams(window.location.search).get('topic');
   applyTopic(filters.some((b) => b.dataset.topic === requested) ? requested : '');
 
-  // Links like research.html#pub3: scroll again now that the lists are rebuilt.
-  if (window.location.hash) {
+  // Links like research.html#pub2: show that paper's year, then scroll to it.
+  function showLinkedPaper() {
     const target = document.getElementById(window.location.hash.slice(1));
-    if (target) target.scrollIntoView();
+    if (!target) return;
+    const group = target.closest('#published-list .year-group');
+    if (group) {
+      chosenYear = group.dataset.year;
+      applyYear();
+    }
+    target.scrollIntoView();
   }
 
-  // ── Current section in the page navigation ─────────────────
+  window.addEventListener('hashchange', showLinkedPaper);
+  showLinkedPaper();
 
-  const pageLinks = [...document.querySelectorAll('.page-nav a')];
+  // ── Current section in the page navigation ─────────────────
 
   function markCurrentSection() {
     const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;

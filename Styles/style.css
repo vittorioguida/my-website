@@ -344,6 +344,19 @@ h1 + .row { margin-top: 2.5rem; }
 .research-content section:not([hidden]) ~ section { margin-top: var(--section-gap); }
 .research-content h2 { margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
 
+.year-filter { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: -0.75rem 0 1.5rem; }
+.year-filter button {
+  min-height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-block: 2px solid transparent;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+.year-filter button:hover { color: var(--accent); }
+.year-filter button[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--fg-strong); font-weight: 600; }
+
 .year-group { display: grid; grid-template-columns: 4rem minmax(0, 1fr); }
 .year-group:not([hidden]) ~ .year-group { margin-top: 2.25rem; }
 .year { color: var(--fg-muted); font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.6rem; }
