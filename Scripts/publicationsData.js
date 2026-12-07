@@ -118,7 +118,7 @@ const publications = [
         type: 'Working Paper',
         category: 'Working Paper',
         title: 'The intergenerational burden game',
-        authors: 'V. Guida, K. Klaser, G. Ballicu',
+        authors: 'K. Klaser, V. Guida, G. Ballicu',
         abstract: ''
     },
 
@@ -128,7 +128,7 @@ const publications = [
         type: 'Working Paper',
         category: 'Working Paper',
         title: 'A DCE on perceived residual value of mobile phones',
-        authors: 'V. Guida, M. Compagnoni, A. Kazemekaityte, K. Klaser, E. Santini',
+        authors: 'M. Compagnoni, V. Guida, A. Kazemekaityte, K. Klaser, E. Santini',
         abstract: ''
     },
 
