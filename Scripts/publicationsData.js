@@ -69,7 +69,7 @@ const publications = [
         type: 'Working Paper',
         category: 'Working Paper',
         title: 'Intertemporal Exploitation of Natural Resources: An Experimental Approach',
-        authors: 'V. Guida, S. Casal, L. Mittone, A. Morreale',
+        authors: 'S. Casal, V. Guida, L. Mittone, A. Morreale',
         journal: 'TBD',
         year: 2025,
         abstract: 'This research investigates the intertemporal exploitation of natural resources through an experimental approach. The study employs a dynamic game framework - based on the IGG framework by Hauser et al. (2014) - to analyze how individuals make decisions regarding resource extraction over time. Different generations of players overlap in this version of the game, allowing for the exploration of intergenerational dynamics in resource management in a controlled environment that simulates societies with different stratifications in terms of age and experience of citizens.',
